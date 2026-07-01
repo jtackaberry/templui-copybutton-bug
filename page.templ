@@ -1,0 +1,49 @@
+package main
+
+import (
+	"github.com/templui/templui/components/button"
+	"github.com/templui/templui/components/copybutton"
+	"github.com/templui/templui/components/dialog"
+)
+
+templ Page() {
+	<!doctype html>
+	<html lang="en">
+		<head>
+			<meta charset="utf-8"/>
+			<meta name="viewport" content="width=device-width, initial-scale=1"/>
+			<title>templUI copybutton bug repro</title>
+			<link rel="stylesheet" href="/assets/css/output.css"/>
+			@dialog.Script()
+			@copybutton.Script()
+		</head>
+		<body>
+			<h1>templUI copybutton bug repro</h1>
+			@dialog.Dialog(dialog.Props{ID: "example"}) {
+				@dialog.Trigger(dialog.TriggerProps{For: "example"}) {
+					@button.Button() {
+						Open dialog
+					}
+				}
+				@dialog.Content() {
+					@dialog.Header() {
+						@dialog.Title() {
+							Example
+						}
+					}
+					<div style="display:flex; gap:0.5rem; align-items:center;">
+						<input id="value" type="text" readonly value="hello world"/>
+						@copybutton.CopyButton(copybutton.Props{TargetID: "value"})
+					</div>
+					@dialog.Footer() {
+						@dialog.Close() {
+							@button.Button(button.Props{Variant: button.VariantOutline}) {
+								Close
+							}
+						}
+					}
+				}
+			}
+		</body>
+	</html>
+}
